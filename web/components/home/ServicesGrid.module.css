@@ -1,0 +1,72 @@
+/* Services Grid */
+.section {
+  padding: 4rem 5%;
+  background-color: #f8f8f8; /* Light cream/white */
+}
+
+.title {
+  text-align: center;
+  font-size: 2.5rem;
+  color: var(--color-blue);
+  margin-bottom: 3rem;
+  text-transform: uppercase;
+  font-weight: 900;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+.card {
+  position: relative;
+  background: white;
+  border: 1px solid #ddd;
+  display: flex;
+  flex-direction: column;
+}
+
+.imageContainer {
+  height: 350px;
+  background-color: #ccc; /* Placeholder for image */
+  position: relative;
+  overflow: hidden;
+}
+
+.cardContent {
+  padding: 2rem;
+  background-color: #1a1a1a;
+  color: white;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.cardTitleBadge {
+  background-color: var(--color-blue);
+  color: white;
+  padding: 0.5rem 1rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  margin-top: -1.5rem; /* Overlap image */
+  margin-bottom: 1rem;
+  display: inline-block;
+  z-index: 1;
+}
+
+.description {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin-bottom: 1.5rem;
+}
+
+.link {
+  color: #FFC0CB; /* Pink */
+  text-decoration: underline;
+  font-weight: bold;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+}
