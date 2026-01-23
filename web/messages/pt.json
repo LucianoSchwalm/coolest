@@ -32,14 +32,14 @@
     "heroButton": "SERVIÇOS",
     "whatWeDo": "O QUE FAZEMOS",
     "services": {
-      "socialMedia": {
-        "title": "SOCIAL MEDIA",
-        "description": "Estar nas redes sociais não é apenas postar. É construir uma presença que atrai, conecta e converte.",
+      "management": {
+        "title": "Gerenciamento",
+        "description": "Estar nas redes sociais não é apenas postar. É construir uma presença que atrai, conecta e converte. É a diferença entre apenas existir online e se tornar a marca que todo mundo quer seguir, compartilhar e comprar.",
         "link": "VER MAIS"
       },
       "branding": {
-        "title": "BRANDING",
-        "description": "Sua marca ganha consistência, desejo e presença. Um investimento único que traduz a essência do seu negócio.",
+        "title": "Branding",
+        "description": "Sua marca ganha consistência, desejo e presença. Um investimento único que traduz a essência do seu negócio em imagem e abre caminho para crescer com confiança.",
         "link": "VER MAIS"
       },
       "creativeDirection": {

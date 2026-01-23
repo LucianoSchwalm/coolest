@@ -1,32 +1,32 @@
 import { useTranslations } from 'next-intl';
-import styles from './TargetAudience.module.css';
+
 
 export default function TargetAudience() {
   const t = useTranslations('Home.targetAudience');
 
   return (
-    <section className={styles.section}>
-      <h2 className={styles.title}>{t('title')}</h2>
+    <section className="text-center">
+      <h2 className="text-brand-blue text-4xl font-black my-12 uppercase">{t('title')}</h2>
       
-      <div className={styles.blockBlue}>
+      <div className="bg-brand-blue text-white py-8 px-[5%] text-xl font-bold">
         {t('item1')}
       </div>
       
-      <div className={styles.blockPink}>
+      <div className="bg-brand-pink text-brand-black py-8 px-[5%] text-xl font-bold">
         {t('item2')}
       </div>
       
-      <div className={styles.blockWhite}>
+      <div className="bg-[#f0f0f0] text-brand-blue py-8 px-[5%] text-xl font-bold">
         {t('item3')}
       </div>
       
-      <div className={styles.blockDark}>
+      <div className="bg-brand-black text-brand-pink py-8 px-[5%] text-xl">
         {t('item4')}
       </div>
 
-      <div className={styles.finalCta}>
-        <p className={styles.finalText}>{t('bottomText')}</p>
-        <a href="/contact" className={styles.workButton}>{t('workWithUs')}</a>
+      <div className="py-12 px-[5%] bg-[#fcfcfc] flex flex-col items-center gap-6">
+        <p className="text-[#666] text-lg">{t('bottomText')}</p>
+        <a href="/contact" className="text-brand-blue font-black underline uppercase text-base">{t('workWithUs')}</a>
       </div>
     </section>
   );

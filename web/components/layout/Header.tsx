@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import LanguageSwitcher from './LanguageSwitcher';
-import styles from './Header.module.css';
+
 
 export default function Header() {
   const t = useTranslations('Navigation');
@@ -16,16 +16,16 @@ export default function Header() {
   ];
 
   return (
-    <header className={styles.header}>
-      <div className={styles.logoContainer}>
+    <header className="sticky top-0 z-100 bg-brand-pink text-brand-black py-4 px-[5%] flex justify-between items-center border-b-2 border-brand-blue">
+      <div className="flex items-center">
         <Link href="/">
-          <div className={styles.logoCircle}>C</div>
+          <div className="w-10 h-10 bg-brand-blue rounded-full text-white flex justify-center items-center font-bold text-2xl">C</div>
         </Link>
       </div>
       
-      <nav className={styles.nav}>
+      <nav className="hidden md:flex gap-8">
         {navItems.map((item) => (
-          <Link key={item.key} href={item.href} className={styles.navLink}>
+          <Link key={item.key} href={item.href} className="text-brand-black font-bold text-sm uppercase tracking-wide hover:opacity-70 transition-opacity">
             {t(item.key)}
           </Link>
         ))}

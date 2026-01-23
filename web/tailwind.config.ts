@@ -8,11 +8,14 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        "brand-pink": "#FFC0CB",
-        "brand-blue": "#2b3dbb",
+        "brand-pink": "#fdc6d4",
+        "brand-blue": "#1f35cb",
         "brand-black": "#1a1a1a",
-        "brand-cream": "#f8f8f8",
+        "brand-cream": "#f1efea",
         "brand-gold": "#F4CA78",
+      },
+      height: {
+        "service-card": "450px",
       },
     },
   },

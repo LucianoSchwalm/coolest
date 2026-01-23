@@ -64,3 +64,26 @@ model ContentBlock {
   
   @@unique([key, locale])
 }
+
+
+model Service {
+  id             String @id @default(cuid())
+  imagePath      String
+  order          Int    @default(0)
+  translations   ServiceTranslation[]
+}
+
+model ServiceTranslation {
+  id          String  @id @default(cuid())
+  locale      String  // "pt", "en", "es"
+  title       String
+  description String
+  linkText    String?
+  
+  serviceId   String
+  service     Service @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+
+  @@unique([serviceId, locale])
+}
+
+

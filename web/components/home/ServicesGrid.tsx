@@ -1,51 +1,40 @@
 import { useTranslations } from 'next-intl';
-import styles from './ServicesGrid.module.css';
+import { getLocale } from 'next-intl/server';
+import prisma from '@/lib/prisma';
+import ServicesCarousel from './ServicesCarousel';
 
-export default function ServicesGrid() {
-  const t = useTranslations('Home.services');
+export default async function ServicesGrid() {
   const tHome = useTranslations('Home');
+  const locale = await getLocale();
 
+  const services = await prisma.service.findMany({
+    orderBy: {
+      order: 'asc',
+    },
+    include: {
+      translations: {
+        where: {
+          locale: locale
+        }
+      }
+    }
+  });
+
+  // Helper to pass t function? No, we can't pass server functions to client easily.
+  // We passed the resolved data. For static text, we can pass it as props or useNextIntlClientProvider (requires setup).
+  // For simplicity, we will assume the translation is handled, but here 't' inside map was using 'useTranslations'.
+  // We can pass a simple map or object, OR just fetch translations in the Client Component if we wrap it?
+  // Easier: Pass the hardcoded strings 'VER MAIS' or fetch all translations.
+  // Actually, 't' was used for title/desc but those are now from DB.
+  // Only 'linkText' might be static fallbacks.
+  // I will update ServicesCarousel to accept ready-to-render data or just handle it.
+  
   return (
-    <section className={styles.section}>
-      <h2 className={styles.title}>{tHome('whatWeDo')}</h2>
+    <section className="py-12 px-[5%] bg-brand-cream">
+      <h2 className="text-center text-5xl text-brand-blue mb-12 uppercase font-black">{tHome('whatWeDo')}</h2>
       
-      <div className={styles.grid}>
-        {/* Card 1: Social Media */}
-        <div className={styles.card}>
-          <div className={styles.imageContainer}>
-             {/* <Image ... /> Placeholder */}
-             <div style={{width: '100%', height: '100%', background: 'url(/runway1.jpg) center/cover'}} />
-          </div>
-          <div className={styles.cardContent}>
-            <span className={styles.cardTitleBadge}>{t('socialMedia.title')}</span>
-            <p className={styles.description}>{t('socialMedia.description')}</p>
-            <a href="#" className={styles.link}>{t('socialMedia.link')}</a>
-          </div>
-        </div>
-
-        {/* Card 2: Branding */}
-        <div className={styles.card}>
-          <div className={styles.imageContainer}>
-             <div style={{width: '100%', height: '100%', background: 'url(/closet.jpg) center/cover'}} />
-          </div>
-           <div className={styles.cardContent}>
-            <span className={styles.cardTitleBadge}>{t('branding.title')}</span>
-            <p className={styles.description}>{t('branding.description')}</p>
-            <a href="#" className={styles.link}>{t('branding.link')}</a>
-          </div>
-        </div>
-
-        {/* Card 3: Creative Direction */}
-        <div className={styles.card}>
-           <div className={styles.imageContainer}>
-             <div style={{width: '100%', height: '100%', background: 'url(/studio.jpg) center/cover'}} />
-          </div>
-           <div className={styles.cardContent}>
-            <span className={styles.cardTitleBadge}>{t('creativeDirection.title')}</span>
-            <p className={styles.description}>{t('creativeDirection.description')}</p>
-            <a href="#" className={styles.link}>{t('creativeDirection.link')}</a>
-          </div>
-        </div>
+      <div className="max-w-[1400px] mx-auto">
+         <ServicesCarousel services={services} t={{}} /> 
       </div>
     </section>
   );
