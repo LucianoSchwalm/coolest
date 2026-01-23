@@ -2,6 +2,7 @@ import { useTranslations } from 'next-intl';
 
 import ServicesGrid from '@/components/home/ServicesGrid';
 import TargetAudience from '@/components/home/TargetAudience';
+import CoolestClients from '@/components/home/CoolestClients';
 import CasesSection from '@/components/home/CasesSection';
 
 export default function Home() {
@@ -30,8 +31,7 @@ export default function Home() {
       <ServicesGrid />
       
       <TargetAudience />
-      
-      <CasesSection />
+      {/* <CasesSection /> */}
       
       {/* Scroll Stopping Section */}
       <section className="w-full flex">
@@ -41,6 +41,7 @@ export default function Home() {
           className="w-full h-auto block"
         />
       </section>
+      <CoolestClients />
     </main>
   );
 }
