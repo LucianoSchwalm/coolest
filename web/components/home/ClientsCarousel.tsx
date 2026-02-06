@@ -20,7 +20,7 @@ export default function ClientsCarousel() {
       <div className="flex touch-pan-y items-center">
         {CLIENT_LOGOS.map((logo, index) => (
           <div key={index} className="flex-[0_0_33.33%] md:flex-[0_0_20%] lg:flex-[0_0_16.66%] min-w-0 px-4 flex items-center justify-center">
-            <div className="h-40 w-full grayscale hover:grayscale-0 transition-all duration-300 opacity-70 hover:opacity-100">
+            <div className="h-48 w-full grayscale hover:grayscale-0 transition-all duration-300 opacity-70 hover:opacity-100">
                <Image 
                  src={`/clients/${logo}`}
                  alt={`Client ${index}`}

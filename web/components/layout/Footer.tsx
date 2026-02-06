@@ -1,13 +1,12 @@
-import Link from 'next/link';
+import { Link } from '@/navigation';
 import { useTranslations } from 'next-intl';
-import { Instagram } from 'lucide-react'; 
+import { FaInstagram, FaPinterestP } from 'react-icons/fa'; 
 
 export default function Footer() {
   const t = useTranslations('Footer');
 
   return (
     <div className="w-full">
-
       {/* Newsletter Section */}
       <section className="bg-brand-pink py-16 px-[5%] text-center text-brand-black">
         <p className="text-3xl max-w-2xl mx-auto mb-8 font-medium">
@@ -26,7 +25,7 @@ export default function Footer() {
           />
           <button 
             type="button" 
-            className="px-10 py-4 bg-brand-blue text-white text-base font-bold uppercase rounded-md border-2 border-brand-black hover:bg-brand-blue/90 transition-opacity"
+            className="cursor-pointer px-10 py-4 bg-brand-blue text-brand-cream text-base font-bold uppercase rounded-md border-2 border-brand-black hover:bg-brand-blue/90 transition-opacity"
           >
             {t('subscribeButton')}
           </button>
@@ -34,39 +33,43 @@ export default function Footer() {
       </section>
 
       {/* Main Footer */}
-      <footer className="bg-brand-black text-white py-12 px-[5%] text-sm">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-8">
+      <footer className="bg-brand-black text-brand-cream py-16 px-[5%]">
+        <div className="flex flex-col md:flex-row justify-between items-start gap-12 mb-16">
           {/* Left Column: Links & Contact */}
-          <div className="flex flex-col gap-2">
-            <Link href="/" className="opacity-80 hover:opacity-100 hover:text-white transition-colors">{t('home')}</Link>
-            <Link href="/contact" className="opacity-80 hover:opacity-100 hover:text-white transition-colors">{t('contact')}</Link>
-            <Link href="/team" className="opacity-80 hover:opacity-100 hover:text-white transition-colors">{t('team')}</Link>
-            <br />
-            <a href={`mailto:${t('email')}`} className="opacity-80 hover:opacity-100 hover:text-white transition-colors">{t('email')}</a>
-            <a href="tel:+5548988284887" className="opacity-80 hover:opacity-100 hover:text-white transition-colors">{t('phone')}</a>
-          </div>
-
-          {/* Middle Column: Copyright/Branding */}
-          <div className="flex items-center justify-end text-brand-gold">
-             {/* Center space */}
+          <div className="flex flex-col gap-1 text-lg">
+            <Link href="/" className="hover:text-brand-pink transition-colors">{t('home')}</Link>
+            <Link href="/contact" className="hover:text-brand-pink transition-colors">{t('contact')}</Link>
+            <Link href="/team" className="hover:text-brand-pink transition-colors">{t('team')}</Link>
+            
+            <div className="mt-8 flex flex-col gap-1">
+              <a href={`mailto:${t('email')}`} className="hover:text-brand-pink transition-colors">{t('email')}</a>
+              <a href="tel:+5548988284887" className="hover:text-brand-pink transition-colors">{t('phone')}</a>
+            </div>
           </div>
 
           {/* Right Column: Policies & Socials */}
-          <div className="flex flex-col items-center md:items-end gap-2">
-               <p>
-                {t('privacy')} <strong>{t('clickHere')}</strong>
-               </p>
-               <p>
-                {t('cookies')} <strong>{t('clickHere')}</strong>
-               </p>
-               <div className="flex gap-4 justify-end mt-2">
-                  <Instagram color="#FFC0CB" className="cursor-pointer hover:opacity-80" />
-                  <div className="w-6 h-6 rounded-full border-2 border-brand-pink flex items-center justify-center text-brand-pink font-bold text-xs cursor-pointer hover:opacity-80">P</div>
+          <div className="flex flex-col items-start md:items-end gap-1 text-sm">
+               <div className="text-right flex flex-col gap-1">
+                 <p>
+                  {t('privacy')} <strong className="ml-1 text-brand-cream cursor-pointer hover:text-brand-pink transition-colors">{t('clickHere')}</strong>
+                 </p>
+                 <p>
+                  {t('cookies')} <strong className="ml-1 text-brand-cream cursor-pointer hover:text-brand-pink transition-colors">{t('clickHere')}</strong>
+                 </p>
+               </div>
+               
+               <div className="flex gap-4 justify-end mt-4">
+                  <div className="w-20 h-20 rounded-full border-2 border-brand-pink flex items-center justify-center text-brand-pink hover:bg-brand-pink hover:text-brand-black transition-all cursor-pointer">
+                    <FaInstagram size={40} />
+                  </div>
+                  <div className="w-20 h-20 rounded-full border-2 border-brand-pink flex items-center justify-center text-brand-pink font-bold text-lg hover:bg-brand-pink hover:text-brand-black transition-all cursor-pointer">
+                    <FaPinterestP size={40} />
+                  </div>
                </div>
           </div>
         </div>
 
-        <div className="text-center mt-8 pt-4 border-t border-gray-800 text-brand-gold text-[10px] font-bold uppercase">
+        <div className="text-center text-brand-cream text-xs font-bold uppercase tracking-widest">
           {t('copyright')}
         </div>
       </footer>

@@ -14,6 +14,10 @@ const config: Config = {
         "brand-cream": "#f1efea",
         "brand-gold": "#F4CA78",
       },
+      fontFamily: {
+        sans: ["var(--font-aileron)", "sans-serif"],
+        montserrat: ["var(--font-montserrat)", "sans-serif"],
+      },
       height: {
         "service-card": "450px",
       },

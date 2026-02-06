@@ -3,7 +3,7 @@
 import React, { useCallback } from 'react';
 import useEmblaCarousel from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
-import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { FaChevronLeft, FaChevronRight } from 'react-icons/fa';
 import Image from 'next/image';
 
 export default function ServicesCarousel({ services, t }: { services: any[], t: any }) {
@@ -59,7 +59,7 @@ export default function ServicesCarousel({ services, t }: { services: any[], t: 
         className="absolute left-4 top-1/2 -translate-y-1/2 z-20 p-2 cursor-pointer text-brand-blue opacity-0 group-hover/carousel:opacity-100 transition-all duration-300 hover:scale-125"
         aria-label="Previous slide"
       >
-        <ChevronLeft size={60} strokeWidth={5} />
+        <FaChevronLeft size={60} />
       </button>
       
       <button 
@@ -67,7 +67,7 @@ export default function ServicesCarousel({ services, t }: { services: any[], t: 
         className="absolute right-4 top-1/2 -translate-y-1/2 z-20 p-2 cursor-pointer text-brand-blue opacity-0 group-hover/carousel:opacity-100 transition-all duration-300 hover:scale-125"
         aria-label="Next slide"
       >
-        <ChevronRight size={60} strokeWidth={5} />
+        <FaChevronRight size={60} />
       </button>
     </div>
   );

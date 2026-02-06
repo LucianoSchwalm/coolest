@@ -87,3 +87,23 @@ model ServiceTranslation {
 }
 
 
+
+model TeamMember {
+  id             String  @id @default(cuid())
+  imagePath      String
+  order          Int     @default(0)
+  translations   TeamMemberTranslation[]
+}
+
+model TeamMemberTranslation {
+  id          String  @id @default(cuid())
+  locale      String  // "pt", "en", "es"
+  name        String
+  role        String
+  description String
+  
+  memberId    String
+  member      TeamMember @relation(fields: [memberId], references: [id], onDelete: Cascade)
+
+  @@unique([memberId, locale])
+}

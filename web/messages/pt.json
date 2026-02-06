@@ -3,6 +3,32 @@
     "menu": "Menu",
     "contact": "Contato"
   },
+  "About": {
+    "titlePrefix": "coolest",
+    "titleSuffix": "OFFICE",
+    "description": "é um <bold>estúdio digital humanizado</bold>, para negócios de moda que estão cansados de fórmulas clichês e prontos para conquistar o seu espaço no mercado. Combinamos <underline>comportamento de moda</underline>, <underline>design e estética</underline> e <underline>estratégias fora da caixa</underline>, com emoção e conhecimento.",
+    "cta": "FALE CONOSCO"
+  },
+  "WhereWeAre": {
+    "title": "WHERE WE ARE",
+    "subtitle": "Nossa base fica em <bold>Portugal e Brasil</bold>, mas trabalhamos com marcas do <bold>mundo todo</bold>!",
+    "usa": "EUA",
+    "ireland": "IRLANDA",
+    "switzerland": "SUÍÇA",
+    "spain": "ESPANHA",
+    "portugal": "PORTUGAL",
+    "brazil": "BRASIL",
+    "australia": "AUSTRÁLIA"
+  },
+  "OurTeam": {
+    "title": "NOSSO TIME",
+    "description": "Este é seu ponto de contato direto com a Coolest. Para além dessa equipe, somos parceiras de diversos especialistas em diferentes áreas e pontos do mundo, que complementam os serviços da Coolest garantindo qualidade e excelência.",
+    "cta": "CONHEÇA NOSSOS SERVIÇOS"
+  },
+  "Products": {
+    "description": "Um sistema simples para <bold>organizar sua marca de moda</bold> com clareza, intenção e <bold>visão de negócio.</bold>",
+    "cta": "QUERO O MEU!"
+  },
   "Navigation": {
     "about": "SOBRE",
     "portfolio": "PORTFÓLIO",
